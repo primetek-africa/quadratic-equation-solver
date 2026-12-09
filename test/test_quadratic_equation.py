@@ -1,6 +1,6 @@
 import pytest
 
-from src.quadratic_equation import QuadraticEquation
+from quadratic_solver.quadratic_equation import QuadraticEquation
 
 def test_two_different_real_roots():
     equation = QuadraticEquation(1, -5, 6)
