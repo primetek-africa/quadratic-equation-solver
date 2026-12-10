@@ -20,3 +20,12 @@ class QuadraticEquation:
         x2 = (-self.b - discriminant ** 0.5) / (2 * self.a)
         
         return x1, x2
+    
+    def calculate_vertex(self):
+        if self.a == 0:
+            raise ValueError("Coefficient 'a' cannot be zero.")
+        
+        x_vertex = -self.b / (2 * self.a)
+        y_vertex = (self.a * x_vertex ** 2 + self.b * x_vertex + self.c)
+        
+        return x_vertex, y_vertex

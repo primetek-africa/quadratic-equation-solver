@@ -1,4 +1,4 @@
-from quadratic_solver.quadratic_equation import QuadraticEquation
+from quadratic_solver import QuadraticEquation
 
 def run_manual_test():
     print("Stating manual test...\n")

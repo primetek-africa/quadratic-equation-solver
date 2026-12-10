@@ -1,6 +1,6 @@
 import pytest
 
-from quadratic_solver.quadratic_equation import QuadraticEquation
+from quadratic_solver import QuadraticEquation
 
 def test_two_different_real_roots():
     equation = QuadraticEquation(1, -5, 6)
@@ -34,3 +34,25 @@ def test_negative_discriminant_raises_exception():
     
     with pytest.raises(ValueError):
         equation.solve()
+
+def test_calculate_vertex():
+    equation = QuadraticEquation(1, -4, 3)
+    
+    x_vertex, y_vertex = equation.calculate_vertex()
+    
+    assert x_vertex == pytest.approx(2)
+    assert y_vertex == pytest.approx(-1)
+    
+def test_calculate_vertex_with_negative_a():
+    equation = QuadraticEquation(-1, 4, 5)
+    
+    x_vertex, y_vertex = equation.calculate_vertex()
+    
+    assert x_vertex == pytest.approx(2)
+    assert y_vertex == pytest.approx(9)
+
+def test_calculate_vertex_with_zero_a():
+    equation = QuadraticEquation(0, 4, 5)
+    
+    with pytest.raises(ValueError):
+        equation.calculate_vertex()

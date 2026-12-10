@@ -4,10 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quadratic-equation-solver-demo"
-version = "1.0.1"
+version = "1.1.0"
 description = "A simple quadratic equation solver"
 readme = "README.md"
 requires-python = ">=3.10"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
